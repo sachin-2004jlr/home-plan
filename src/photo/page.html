@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Thotti Mane farmhouse walkthrough</title>
+<meta name="description" content="A photo-real 360 degree walkthrough of a two-storey courtyard farmhouse with a tiled roof on a 2-acre arecanut farm.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23a63d22' d='M2 16 16 5l14 11h-4v11H6V16z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--lime:#fdfaf2;--ink:#33201a;--oxide:#a63d22;--soft:#eadfcb}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#2b1a12;color:var(--ink);font:16px/1.45 Candara,'Gill Sans Nova','Gill Sans',Optima,'Segoe UI',sans-serif}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#view:active{cursor:grabbing}#view.hot{cursor:pointer}
+button,.b a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;padding:0 16px;border-radius:8px;text-decoration:none}:is(button,a):focus-visible{outline:3px solid #e8a020;outline-offset:2px}
+button:hover,.b a:hover{background:var(--soft)}button[aria-pressed=true],.go{background:var(--oxide);color:#fff}button[aria-pressed=true]:hover,.go:hover{background:#8c311a}
+.panel{position:fixed;background:var(--lime);border-radius:12px;box-shadow:0 6px 28px #2a180c40}
+#load{position:fixed;inset:0;display:grid;place-content:center;font-size:20px;z-index:9;color:var(--lime);background:#2b1a12;transition:opacity .5s}
+#intro{left:clamp(16px,5vw,72px);top:50%;transform:translateY(-50%);width:min(400px,calc(100vw - 32px));padding:30px}
+#intro h1{margin:0 0 10px;font-size:clamp(34px,5vw,46px);line-height:1.05;font-weight:700;text-wrap:balance}#intro p{margin:0 0 20px}.b{display:grid;gap:8px}.b :is(button,a){display:block;text-align:left;min-height:58px;padding:7px 16px;background:var(--soft)}.b .go{background:var(--oxide)}.b b{display:block;line-height:1.3}.b span{font-size:14px}
+#here{left:16px;top:16px;padding:10px 16px;font-size:19px;font-weight:700;line-height:1.2;max-width:calc(100vw - 32px)}
+#bar{left:50%;bottom:16px;transform:translateX(-50%);padding:6px;display:flex;gap:4px;white-space:nowrap}
+#hint{right:16px;top:16px;padding:10px 16px;font-size:14px}#hint p{margin:0}
+#places{right:16px;top:16px;bottom:88px;width:min(330px,calc(100vw - 32px));padding:14px;overflow:auto;display:none;z-index:3}#places.open{display:block}#places h2{font-size:17px;margin:14px 0 4px;padding-left:12px}#places button{display:block;width:100%;text-align:left;padding:6px 12px}#shut{position:sticky;top:0;background:var(--soft);text-align:center!important;font-weight:600}
+#busy{position:fixed;left:0;top:0;height:3px;width:0;background:#e8a020;z-index:5;transition:width .2s,opacity .4s}
+[data-mode=intro] :is(#here,#bar,#hint,#places){display:none}body:not([data-mode=intro]) #intro{display:none}[data-mode=tour] #hint{display:none}
+@media(max-width:760px){#hint{display:none}#bar{left:8px;right:8px;transform:none;bottom:10px;justify-content:center}#bar button{padding:0 11px}#places{bottom:76px;top:12px}#intro{padding:22px;top:auto;bottom:16px;transform:none;left:16px}}
+</style></head><body data-mode="intro">
+<canvas id="view" tabindex="0" aria-label="360 degree view. Arrow keys turn and move."></canvas><div id="load">Opening the farmhouse…</div><div id="busy"></div>
+<section id="intro" class="panel"><h1>Thotti Mane farmhouse</h1><p>The courtyard house, both floors, and the 2-acre arecanut farm behind it.</p><div class="b"><button class="go" id="start"><b>Walk around</b><span>Start at the front steps</span></button><button id="tour0"><b>Take the guided tour</b><span>Sit back, it walks you through</span></button><a href="Farmhouse-3D-Walkthrough.html"><b>Free-roam 3D model</b><span>Go anywhere, simpler graphics</span></a></div></section>
+<div id="here" class="panel" aria-live="polite"></div>
+<div id="hint" class="panel"><p>Drag to look around. Click a ring on the ground to walk there.<br>Scroll to zoom. Arrow keys work too.</p></div>
+<nav id="bar" class="panel"><button id="tour" aria-pressed="false">Tour</button><button id="goto">Go to a room</button><button id="air">From above</button><button id="full">Full screen</button></nav>
+<aside id="places" class="panel"><button id="shut">Close</button><div id="list"></div></aside>
+<script>/*DATA*/</script><script>/*APP*/</script></body></html>
