@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Thotti Mane farmhouse walkthrough</title>
+<meta name="claude:search" content="A 3D walkthrough of a two-storey Thotti Mane, a courtyard farmhouse with tiled roof, on a 2-acre arecanut farm. Walk through every room with keyboard, mouse or touch, take a guided tour, or lift off the roof and see each floor from above. Architectural visualisation, virtual house tour, dollhouse floor plan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--lime:#fdfaf2;--ink:#33201a;--oxide:#a63d22;--soft:#eadfcb}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#cfdde0;color:var(--ink);font:16px/1.45 Candara,'Gill Sans Nova','Gill Sans',Optima,'Segoe UI',sans-serif}
+canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas#view:active{cursor:grabbing}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;padding:0 16px;border-radius:8px}button:focus-visible{outline:3px solid #e8a020;outline-offset:2px}
+button:hover{background:var(--soft)}button[aria-pressed=true],.go{background:var(--oxide);color:#fff}button[aria-pressed=true]:hover,.go:hover{background:#8c311a}
+.panel{position:fixed;background:var(--lime);border-radius:12px;box-shadow:0 6px 28px #2a180c40}
+#load{position:fixed;inset:0;display:grid;place-content:center;font-size:20px;z-index:9;background:#cfdde0}
+#fade{position:fixed;inset:0;background:#1d130e;opacity:0;pointer-events:none;transition:opacity .25s;z-index:4}#fade.on{opacity:1}
+#intro{left:clamp(16px,5vw,72px);top:50%;transform:translateY(-50%);width:min(400px,calc(100vw - 32px));padding:30px}
+#intro h1{margin:0 0 10px;font-size:clamp(34px,5vw,46px);line-height:1.05;font-weight:700;text-wrap:balance}#intro p{margin:0 0 20px}#intro .b{display:grid;gap:8px}#intro .b button{text-align:left;min-height:58px;background:var(--soft)}#intro .b .go{background:var(--oxide)}#intro button b{display:block;line-height:1.2}#intro button span{font-size:14px}#intro small{display:block;margin-top:16px;font-size:14px}
+#here{left:16px;top:16px;padding:10px 16px;max-width:min(340px,calc(100vw - 32px))}#here b{display:block;font-size:19px;line-height:1.2}#here span{font-size:14px}#here span:empty{display:none}
+#bar{left:50%;bottom:16px;transform:translateX(-50%);padding:6px;display:flex;gap:4px;white-space:nowrap}#modes{display:flex;gap:4px}
+#cut{left:50%;top:16px;transform:translateX(-50%);padding:6px;display:flex;gap:4px;white-space:nowrap}
+#say{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);width:max-content;max-width:min(620px,calc(100vw - 32px));margin:0;background:#2b1a12e0;color:#fff;padding:10px 18px;border-radius:10px;font-size:18px;text-align:center}#say:empty{display:none}
+#map{position:fixed;right:16px;bottom:16px;width:168px;height:168px;border-radius:12px;border:4px solid var(--lime);box-shadow:0 6px 28px #2a180c40}
+#hint{right:16px;top:16px;padding:10px 16px;font-size:14px}#hint p{margin:0}
+#places{right:16px;top:16px;bottom:200px;width:min(330px,calc(100vw - 32px));padding:14px;overflow:auto;display:none;z-index:3}#places.open{display:block}#places h2{font-size:17px;margin:14px 0 4px;padding-left:12px}#places button{display:block;width:100%;text-align:left;padding:6px 12px}#shut{position:sticky;top:0;background:var(--soft);text-align:center!important;font-weight:600}
+#stick{position:fixed;left:20px;bottom:96px;width:116px;height:116px;border-radius:50%;background:#fdfaf266;border:2px solid #fdfaf2cc;touch-action:none;display:none;place-items:center}#stick i{width:50px;height:50px;border-radius:50%;background:var(--lime)}
+body:not(.ready) .panel,body:not(.ready) #map{display:none}
+[data-mode=intro] :is(#here,#bar,#map,#hint,#cut,#places){display:none}body:not([data-mode=intro]) #intro{display:none}body:not([data-mode=orbit]) #cut{display:none}[data-mode=orbit] :is(#here,#map,#hint){display:none}body:not([data-mode=tour]) #pause{display:none}[data-mode=tour] #hint{display:none}
+@media(pointer:coarse){[data-mode=walk] #stick{display:grid}#hint .k{display:none}}@media(pointer:fine){#hint .t{display:none}}
+@media(max-width:760px){#map{width:104px;height:104px;bottom:96px;right:12px}#hint{display:none}#bar{left:8px;right:8px;transform:none;overflow-x:auto;bottom:10px}#bar button{padding:0 12px;flex:none}#say{bottom:212px;font-size:16px}#places{bottom:80px;top:12px}#intro{padding:22px;top:auto;bottom:16px;transform:none;left:16px}#cut{max-width:calc(100vw - 16px)}#cut button{padding:0 11px}}
+</style></head><body>
+<canvas id="view" aria-label="3D view of the farmhouse"></canvas><div id="load">Building the farmhouse…</div><div id="fade"></div>
+<section id="intro" class="panel"><h1>Thotti Mane farmhouse</h1><p>Your site plan in 3D: the courtyard house, both floors, and the 2-acre farm behind it.</p><div class="b"><button class="go" data-m="tour"><b>Take the guided tour</b><span>Sit back, it walks you through</span></button><button data-m="walk"><b>Walk around yourself</b><span>Start at the front steps</span></button><button data-m="orbit"><b>See it from above</b><span>Lift the roof, look into each floor</span></button></div></section>
+<div id="here" class="panel" aria-live="polite"><b></b><span></span></div>
+<div id="hint" class="panel"><p class="k">Drag to look, click the floor to walk there.<br>W A S D or arrow keys move, Shift runs.</p><p class="t">Drag to look, tap the floor to walk there.</p></div>
+<div id="cut" class="panel" role="group" aria-label="Show"><button data-c="all" aria-pressed="true">Whole farm</button><button data-c="F">First floor</button><button data-c="G">Ground floor</button></div>
+<p id="say" aria-live="polite"></p><canvas id="map" width="336" height="336" aria-label="Map of where you are"></canvas><div id="stick" aria-hidden="true"><i></i></div>
+<nav id="bar" class="panel"><div id="modes"><button data-m="walk">Walk</button><button data-m="tour">Tour</button><button data-m="orbit">From above</button></div><button id="pause">Pause</button><button id="goto">Go to a room</button><button id="mood">Evening light</button></nav>
+<aside id="places" class="panel"><button id="shut">Close</button><div id="list"></div></aside>
+<script>/*ASSETS*/</script><script>/*APP*/</script></body></html>
