@@ -2,6 +2,7 @@
 // distance map, so moving from one spot to the next slides through real space instead of just fading.
 import * as THREE from 'three';
 const $ = s => document.querySelector(s), { spots, depth, base, inline } = self.__D, touch = matchMedia('(pointer:coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+for (const k of ['air', 'air2']) if (spots[k] && spots.front) spots[k].to.push('front'); // a way back down
 const canvas = $('#view'), R = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.autoClear = false; R.outputColorSpace = THREE.LinearSRGBColorSpace;
 const cam = new THREE.PerspectiveCamera(75, 1, .03, 900); cam.rotation.order = 'YXZ'; const maxTex = R.capabilities.maxTextureSize, big = maxTex >= 8192 && !(touch && (navigator.deviceMemory || 4) < 4);
 const NX = 256, NY = 128, near = .15, far = 250;

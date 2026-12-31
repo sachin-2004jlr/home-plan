@@ -26,7 +26,7 @@ const L = [
  ['kitchen', 'Kitchen / Adige mane', 'Ground floor', G(1040, 1095), GF, G(930, 1226), 'utility'],
  ['utility', 'Utility / pantry', 'Ground floor', G(1262, 1070), GF, G(1330, 1210), ''],
  ['puja', 'Puja room / Devara mane', 'Ground floor', G(868, 395), GF, G(960, 325), ''],
- ['bed1', 'Master bedroom 1', 'Ground floor', G(480, 1010), GF, G(230, 1130), 'bath1'],
+ ['bed1', 'Master bedroom 1', 'Ground floor', G(425, 1035), GF, G(230, 1130), 'bath1'],
  ['bath1', 'Master bath 1', 'Ground floor', G(340, 835), GF, G(230, 740), ''],
  ['guest', 'Guest bedroom 2', 'Ground floor', G(400, 480), GF, G(220, 320), ''],
  ['stairs', 'Staircase landing', 'Ground floor', [0, -12.5], GF + 1.65, [1.5, -6], 'galn'],
